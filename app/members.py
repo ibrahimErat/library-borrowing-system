@@ -27,6 +27,16 @@ def register_member(db, name, email):
     return cursor.lastrowid
 
 
+def get_member(db, member_id):
+    """Return one member by its ID. Raises LibraryError if it does not exist."""
+    row = db.execute(
+        "SELECT id, name, email FROM member WHERE id = ?", (member_id,)
+    ).fetchone()
+    if row is None:
+        raise LibraryError("Member not found.")
+    return dict(row)
+
+
 def list_members(db):
     """Return all members ordered by name."""
     rows = db.execute("SELECT id, name, email FROM member ORDER BY name").fetchall()
