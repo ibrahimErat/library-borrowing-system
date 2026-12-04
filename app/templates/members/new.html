@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Register a member{% endblock %}
+
+{% block content %}
+<h1>Register a member</h1>
+
+{% if error %}
+  <p class="flash flash-error">{{ error }}</p>
+{% endif %}
+
+<form method="post">
+  <p>
+    <label>Name
+      <input type="text" name="name" value="{{ member.name }}" required>
+    </label>
+  </p>
+  <p>
+    <label>Email
+      <input type="email" name="email" value="{{ member.email }}" required>
+    </label>
+  </p>
+  <button type="submit">Register member</button>
+  <a href="/members">Cancel</a>
+</form>
+{% endblock %}
