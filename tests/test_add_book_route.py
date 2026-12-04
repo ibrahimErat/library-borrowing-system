@@ -62,3 +62,20 @@ def test_form_keeps_what_the_user_typed_after_an_error(client):
     )
 
     assert b'value="Dune"' in response.data
+
+def test_new_book_appears_in_the_book_list(client):
+    client.post(
+        "/books/new",
+        data={"title": "Dune", "author": "Frank Herbert", "total_copies": "2"},
+    )
+
+    response = client.get("/books")
+
+    assert b"Dune" in response.data
+    assert b"Frank Herbert" in response.data
+
+
+def test_book_list_links_to_the_add_book_form(client):
+    response = client.get("/books")
+
+    assert b'href="/books/new"' in response.data
