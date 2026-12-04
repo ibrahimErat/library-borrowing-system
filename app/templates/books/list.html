@@ -4,6 +4,8 @@
 {% block content %}
 <h1>Books</h1>
 
+<p><a class="button" href="{{ url_for('books.new_book') }}">Add a book</a></p>
+
 {% if books %}
 <table>
     <tr>

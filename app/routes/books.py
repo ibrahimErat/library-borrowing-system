@@ -1,6 +1,6 @@
-from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from app.db import get_db
-from app.catalog import get_book, list_books, update_book
+from app.catalog import add_book, get_book, list_books, update_book
 from app.errors import LibraryError
 
 bp = Blueprint("books", __name__)
@@ -10,6 +10,31 @@ def books_list():
     db = get_db()
     books = list_books(db)
     return render_template("books/list.html", books=books)
+
+
+@bp.route("/books/new", methods=["GET", "POST"])
+def new_book():
+    if request.method == "GET":
+        return render_template("books/new.html", book={})
+
+    title = request.form.get("title", "")
+    author = request.form.get("author", "")
+    copies = request.form.get("total_copies", "")
+    try:
+        total_copies = int(copies)
+    except ValueError:
+        error = "Total copies must be a whole number of at least 1."
+    else:
+        try:
+            add_book(get_db(), title, author, total_copies)
+        except LibraryError as exc:
+            error = str(exc)
+        else:
+            flash("Book added.", "success")
+            return redirect("/books")
+
+    entered = {"title": title, "author": author, "total_copies": copies}
+    return render_template("books/new.html", book=entered, error=error), 400
 
 
 @bp.route("/books/<int:book_id>/edit", methods=["GET", "POST"])

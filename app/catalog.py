@@ -1,5 +1,6 @@
 from .errors import LibraryError
 
+
 def list_books(db):
     """Return all books ordered by title."""
     rows = db.execute(
@@ -38,3 +39,21 @@ def update_book(db, book_id, title, author, total_copies):
             if get_book(db, book_id) is None:
                 raise LibraryError("Book not found.")
             raise LibraryError("Total copies cannot be less than the number on loan.")
+
+
+def add_book(db, title, author, total_copies):
+    """Add a new book. All copies start as available."""
+    title = title.strip()
+    author = author.strip()
+    if not title or not author:
+        raise LibraryError("Title and author are required.")
+    if type(total_copies) is not int or total_copies < 1:
+        raise LibraryError("Total copies must be a whole number of at least 1.")
+
+    with db:
+        cursor = db.execute(
+            "INSERT INTO book (title, author, total_copies, available_copies) "
+            "VALUES (?, ?, ?, ?)",
+            (title, author, total_copies, total_copies),
+        )
+    return cursor.lastrowid
