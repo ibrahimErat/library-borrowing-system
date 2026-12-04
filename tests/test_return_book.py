@@ -3,7 +3,9 @@ from datetime import date
 import pytest
 
 from app.errors import LibraryError
-from app.loans import return_book
+from app.lending import return_book
+
+TODAY = date(2026, 12, 10)
 
 
 def make_loan(db, total=2, available=1):
@@ -33,7 +35,7 @@ def get_book(db, book_id=1):
 def test_return_sets_the_return_date(db):
     loan_id = make_loan(db)
 
-    return_book(db, loan_id, today=date(2026, 12, 10))
+    return_book(db, loan_id, TODAY)
 
     assert get_loan(db, loan_id)["return_date"] == "2026-12-10"
 
@@ -41,25 +43,24 @@ def test_return_sets_the_return_date(db):
 def test_return_gives_one_copy_back(db):
     loan_id = make_loan(db, total=2, available=1)
 
-    return_book(db, loan_id)
+    return_book(db, loan_id, TODAY)
 
     assert get_book(db)["available_copies"] == 2
 
 
-def test_return_uses_todays_date_by_default(db):
+def test_today_must_be_given(db):
     loan_id = make_loan(db)
 
-    return_book(db, loan_id)
-
-    assert get_loan(db, loan_id)["return_date"] == date.today().isoformat()
+    with pytest.raises(TypeError):
+        return_book(db, loan_id)
 
 
 def test_a_loan_cannot_be_returned_twice(db):
     loan_id = make_loan(db, total=2, available=1)
-    return_book(db, loan_id)
+    return_book(db, loan_id, TODAY)
 
     with pytest.raises(LibraryError):
-        return_book(db, loan_id)
+        return_book(db, loan_id, TODAY)
 
     assert get_book(db)["available_copies"] == 2
 
@@ -68,6 +69,6 @@ def test_returning_an_unknown_loan_fails_and_changes_nothing(db):
     make_loan(db, total=2, available=1)
 
     with pytest.raises(LibraryError):
-        return_book(db, 99)
+        return_book(db, 99, TODAY)
 
     assert get_book(db)["available_copies"] == 1
