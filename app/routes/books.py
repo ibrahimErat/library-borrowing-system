@@ -5,6 +5,29 @@ from app.errors import LibraryError
 
 bp = Blueprint("books", __name__)
 
+
+def _entered_values():
+    """The values the user typed, so the form can be shown again after an error."""
+    return {
+        "title": request.form.get("title", ""),
+        "author": request.form.get("author", ""),
+        "total_copies": request.form.get("total_copies", ""),
+    }
+
+
+def _read_book_form():
+    """Read the book form. Returns the typed values and the copies as an int.
+
+    Raises LibraryError if the number of copies is not a whole number.
+    """
+    entered = _entered_values()
+    try:
+        copies = int(entered["total_copies"])
+    except ValueError:
+        raise LibraryError("Total copies must be a whole number of at least 1.")
+    return entered, copies
+
+
 @bp.get("/books")
 def books_list():
     db = get_db()
@@ -17,52 +40,38 @@ def new_book():
     if request.method == "GET":
         return render_template("books/new.html", book={})
 
-    title = request.form.get("title", "")
-    author = request.form.get("author", "")
-    copies = request.form.get("total_copies", "")
     try:
-        total_copies = int(copies)
-    except ValueError:
-        error = "Total copies must be a whole number of at least 1."
-    else:
-        try:
-            add_book(get_db(), title, author, total_copies)
-        except LibraryError as exc:
-            error = str(exc)
-        else:
-            flash("Book added.", "success")
-            return redirect("/books")
+        entered, copies = _read_book_form()
+        add_book(get_db(), entered["title"], entered["author"], copies)
+    except LibraryError as exc:
+        return render_template(
+            "books/new.html", book=_entered_values(), error=str(exc)
+        ), 400
 
-    entered = {"title": title, "author": author, "total_copies": copies}
-    return render_template("books/new.html", book=entered, error=error), 400
+    flash("Book added.", "success")
+    return redirect("/books")
 
 
 @bp.route("/books/<int:book_id>/edit", methods=["GET", "POST"])
 def edit_book(book_id):
     db = get_db()
-    book = get_book(db, book_id)
-    if book is None:
+    try:
+        book = get_book(db, book_id)
+    except LibraryError:
         abort(404)
     if request.method == "GET":
         return render_template("books/edit.html", book=book)
 
-    title = request.form.get("title", "")
-    author = request.form.get("author", "")
-    copies = request.form.get("total_copies", "")
     try:
-        total_copies = int(copies)
-    except ValueError:
-        error = "Total copies must be a whole number of at least 1."
-    else:
-        try:
-            update_book(db, book_id, title, author, total_copies)
-        except LibraryError as exc:
-            error = str(exc)
-        else:
-            return redirect(url_for("books.books_list"))
+        entered, copies = _read_book_form()
+        update_book(db, book_id, entered["title"], entered["author"], copies)
+    except LibraryError as exc:
+        return render_template(
+            "books/edit.html", book=_entered_values(), error=str(exc)
+        ), 400
 
-    entered = {"title": title, "author": author, "total_copies": copies}
-    return render_template("books/edit.html", book=entered, error=error), 400
+    flash("Book updated.", "success")
+    return redirect(url_for("books.books_list"))
 
 
 @bp.post("/books/<int:book_id>/delete")
