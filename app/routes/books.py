@@ -40,8 +40,9 @@ def new_book():
 @bp.route("/books/<int:book_id>/edit", methods=["GET", "POST"])
 def edit_book(book_id):
     db = get_db()
-    book = get_book(db, book_id)
-    if book is None:
+    try:
+        book = get_book(db, book_id)
+    except LibraryError:
         abort(404)
     if request.method == "GET":
         return render_template("books/edit.html", book=book)
