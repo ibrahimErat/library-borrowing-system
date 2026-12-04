@@ -17,9 +17,8 @@ def create_app(config=None):
     from . import db
     db.init_app(app)
 
-    # Register blueprints here, e.g.:
-    # from .routes import books
-    # app.register_blueprint(books.bp)
+    from .routes import books
+    app.register_blueprint(books.bp)
 
     @app.get("/")
     def index():

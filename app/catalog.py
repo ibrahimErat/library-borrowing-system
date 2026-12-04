@@ -1,0 +1,84 @@
+from .errors import LibraryError
+
+
+def list_books(db):
+    """Return all books ordered by title."""
+    rows = db.execute(
+        "SELECT id, title, author, total_copies, available_copies "
+        "FROM book ORDER BY title"
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+def get_book(db, book_id):
+    """Return one book by its ID, or None."""
+    row = db.execute(
+        "SELECT id, title, author, total_copies, available_copies "
+        "FROM book WHERE id = ?",
+        (book_id,)
+    ).fetchone()
+    return dict(row) if row is not None else None
+
+
+def update_book(db, book_id, title, author, total_copies):
+    """Update a book while preserving the number of copies on loan."""
+    title = title.strip()
+    author = author.strip()
+    if not title or not author:
+        raise LibraryError("Title and author are required.")
+    if type(total_copies) is not int or total_copies < 1:
+        raise LibraryError("Total copies must be a whole number of at least 1.")
+
+    with db:
+        updated = db.execute(
+            "UPDATE book SET title = ?, author = ?, "
+            "available_copies = available_copies + (? - total_copies), total_copies = ? "
+            "WHERE id = ? AND ? >= total_copies - available_copies",
+            (title, author, total_copies, total_copies, book_id, total_copies),
+        )
+        if updated.rowcount == 0:
+            if get_book(db, book_id) is None:
+                raise LibraryError("Book not found.")
+            raise LibraryError("Total copies cannot be less than the number on loan.")
+
+
+def add_book(db, title, author, total_copies):
+    """Add a new book. All copies start as available."""
+    title = title.strip()
+    author = author.strip()
+    if not title or not author:
+        raise LibraryError("Title and author are required.")
+    if type(total_copies) is not int or total_copies < 1:
+        raise LibraryError("Total copies must be a whole number of at least 1.")
+
+    with db:
+        cursor = db.execute(
+            "INSERT INTO book (title, author, total_copies, available_copies) "
+            "VALUES (?, ?, ?, ?)",
+            (title, author, total_copies, total_copies),
+        )
+    return cursor.lastrowid
+
+
+def delete_book(db, book_id):
+    """Delete a book that has no active loans and return its title.
+
+    Returned loans of the book are deleted with it, because a loan must
+    reference an existing book.
+    """
+    book = db.execute("SELECT title FROM book WHERE id = ?", (book_id,)).fetchone()
+    if book is None:
+        raise LibraryError("Book not found.")
+
+    active_loans = db.execute(
+        "SELECT COUNT(*) FROM loan WHERE book_id = ? AND return_date IS NULL",
+        (book_id,),
+    ).fetchone()[0]
+    if active_loans > 0:
+        raise LibraryError(
+            f"'{book['title']}' cannot be deleted because it has an active loan."
+        )
+
+    with db:
+        db.execute("DELETE FROM loan WHERE book_id = ?", (book_id,))
+        db.execute("DELETE FROM book WHERE id = ?", (book_id,))
+    return book["title"]
