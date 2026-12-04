@@ -17,7 +17,7 @@ A librarian can add, edit and delete books, and everyone can see the book list w
 |---|---|---|---|---|
 | TS-05 Database foundation (#27) | İbrahim Erat | [#28](https://github.com/ibrahimErat/library-borrowing-system/pull/28) | — (merged without review, see below) | Done |
 | US-01 Add a book (#15) | Mert Gumus | [#33](https://github.com/ibrahimErat/library-borrowing-system/pull/33) | İbrahim Erat | Done |
-| US-02 List books with availability (#16) | Dinkinesh Nure → completed by İbrahim Erat | list page in [#30](https://github.com/ibrahimErat/library-borrowing-system/pull/30); tests and `get_book` in [#PR](https://github.com/ibrahimErat/library-borrowing-system/pull/PR) | Yiğidhan Soytürk | Done |
+| US-02 List books with availability (#16) | Dinkinesh Nure → completed by İbrahim Erat | list page in [#30](https://github.com/ibrahimErat/library-borrowing-system/pull/30); tests and `get_book` in [#36](https://github.com/ibrahimErat/library-borrowing-system/pull/36) | Yiğidhan Soytürk | Done |
 | US-03 Edit a book (#17) | Yiğidhan Soytürk | [#30](https://github.com/ibrahimErat/library-borrowing-system/pull/30) | İbrahim Erat | Done |
 | US-04 Delete a book (#18) | Abubakr Gafarov | [#35](https://github.com/ibrahimErat/library-borrowing-system/pull/35) | İbrahim Erat | Done |
 
@@ -68,7 +68,7 @@ No feedback from the instructor or other stakeholders was collected in Sprint 1.
 | XP practice | Evidence |
 |---|---|
 | **Test-first development** | Failing tests committed before the code: TS-05 in [#28](https://github.com/ibrahimErat/library-borrowing-system/pull/28/commits) (first commit "Add failing tests for the database foundation and base layout"); US-04 in [#35](https://github.com/ibrahimErat/library-borrowing-system/pull/35/commits) (first commit "Add failing tests for deleting a book"). |
-| **Red → green → refactor** | [#PR](https://github.com/ibrahimErat/library-borrowing-system/pull/PR/commits): (1) failing test `test_get_book_raises_for_an_unknown_id`, (2) `get_book` raises `LibraryError` so the test passes, (3) refactor: the add and edit routes share one form-reading function. All tests green after each step. |
+| **Red → green → refactor** | [#36](https://github.com/ibrahimErat/library-borrowing-system/pull/36/commits): (1) failing test `test_get_book_raises_for_an_unknown_id`, (2) `get_book` raises `LibraryError` so the test passes, (3) refactor: the add and edit routes share one form-reading function. All tests green after each step. |
 | **Continuous integration** | Every PR runs the full test suite on GitHub Actions; nothing was merged with a red build. |
 | **Code review** | Every Sprint 1 feature PR (#30, #33, #35) was reviewed with a written comment before merging; #34 was reviewed by Yiğidhan. |
 | **Collective code ownership** | Four PRs created the same files (`catalog.py`, `routes/books.py`). On 4 December İbrahim merged them one by one, combined the code, and connected the Add and Delete buttons to the list page. |
@@ -82,7 +82,7 @@ No feedback from the instructor or other stakeholders was collected in Sprint 1.
 | Item | Created | PR opened | Merged | Days from issue to done |
 |---|---|---|---|---|
 | US-01 (#15) | 26 Nov | 3 Dec | 4 Dec | 8 |
-| US-02 (#16) | 26 Nov | 25 Nov (#14) | 4 Dec (via #30 and #PR) | 8 |
+| US-02 (#16) | 26 Nov | 25 Nov (#14) | 4 Dec (via #30 and #36) | 8 |
 | US-03 (#17) | 26 Nov | 30 Nov | 4 Dec | 8 |
 | US-04 (#18) | 26 Nov | 4 Dec | 4 Dec | 8 |
 
