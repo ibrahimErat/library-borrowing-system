@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Books</h1>
+
+<p><a class="button" href="{{ url_for('books.new_book') }}">Add a book</a></p>
+
+{% if books %}
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Total copies</th>
+        <th>Available copies</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.total_copies }}</td>
+        <td>{{ book.available_copies }}</td>
+        <td>
+            {% if book.available_copies == 0 %}
+                Not available
+            {% else %}
+                Available
+            {% endif %}
+        </td>
+        <td>
+            <a href="{{ url_for('books.edit_book', book_id=book.id) }}">Edit</a>
+            {% include "books/_delete_button.html" %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No books yet</p>
+{% endif %}
+{% endblock %}

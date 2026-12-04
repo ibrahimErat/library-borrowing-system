@@ -135,3 +135,24 @@ def test_delete_button_posts_to_the_delete_route(app):
     assert 'action="/books/7/delete"' in html
     assert "<Adventures>" not in html
     assert "onsubmit" not in html and "<script" not in html
+
+
+def test_book_list_shows_a_delete_button_for_each_book(app, client):
+    with app.app_context():
+        from app.db import get_db
+        book_id = insert_book(get_db())
+
+    response = client.get("/books")
+
+    assert f'action="/books/{book_id}/delete"'.encode() in response.data
+
+
+def test_deleted_book_disappears_from_the_list(app, client):
+    with app.app_context():
+        from app.db import get_db
+        book_id = insert_book(get_db(), "Dune")
+
+    client.post(f"/books/{book_id}/delete")
+    response = client.get("/books")
+
+    assert b"<td>Dune</td>" not in response.data
