@@ -9,14 +9,17 @@ def list_books(db):
     ).fetchall()
     return [dict(row) for row in rows]
 
+
 def get_book(db, book_id):
-    """Return one book by its ID, or None."""
+    """Return one book by its ID. Raises LibraryError if it does not exist."""
     row = db.execute(
         "SELECT id, title, author, total_copies, available_copies "
         "FROM book WHERE id = ?",
         (book_id,)
     ).fetchone()
-    return dict(row) if row is not None else None
+    if row is None:
+        raise LibraryError("Book not found.")
+    return dict(row)
 
 
 def update_book(db, book_id, title, author, total_copies):
@@ -36,8 +39,7 @@ def update_book(db, book_id, title, author, total_copies):
             (title, author, total_copies, total_copies, book_id, total_copies),
         )
         if updated.rowcount == 0:
-            if get_book(db, book_id) is None:
-                raise LibraryError("Book not found.")
+            get_book(db, book_id)  # raises "Book not found." for an unknown id
             raise LibraryError("Total copies cannot be less than the number on loan.")
 
 
