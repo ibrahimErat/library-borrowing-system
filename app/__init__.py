@@ -28,4 +28,7 @@ def create_app(config=None):
     def health():
         return {"status": "ok"}
 
+    from .routes import loans
+    app.register_blueprint(loans.bp)
+
     return app
