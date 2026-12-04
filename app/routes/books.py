@@ -1,6 +1,6 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from app.db import get_db
-from app.catalog import add_book, get_book, list_books, update_book
+from app.catalog import add_book, delete_book, get_book, list_books, update_book
 from app.errors import LibraryError
 
 bp = Blueprint("books", __name__)
@@ -63,3 +63,14 @@ def edit_book(book_id):
 
     entered = {"title": title, "author": author, "total_copies": copies}
     return render_template("books/edit.html", book=entered, error=error), 400
+
+
+@bp.post("/books/<int:book_id>/delete")
+def delete(book_id):
+    try:
+        title = delete_book(get_db(), book_id)
+    except LibraryError as error:
+        flash(str(error), "error")
+    else:
+        flash(f"Deleted '{title}'.", "success")
+    return redirect("/books")

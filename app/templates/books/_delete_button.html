@@ -1,0 +1,6 @@
+{# Delete button for one book (US-04). Put it in the "Actions" cell of the book list:
+     {% include "books/_delete_button.html" %}
+   It needs a variable named "book". #}
+<form method="post" action="/books/{{ book['id'] }}/delete" style="display: inline">
+  <button type="submit">Delete</button>
+</form>

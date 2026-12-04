@@ -29,7 +29,10 @@
                 Available
             {% endif %}
         </td>
-        <td><a href="{{ url_for('books.edit_book', book_id=book.id) }}">Edit</a></td>
+        <td>
+            <a href="{{ url_for('books.edit_book', book_id=book.id) }}">Edit</a>
+            {% include "books/_delete_button.html" %}
+        </td>
     </tr>
     {% endfor %}
 </table>
