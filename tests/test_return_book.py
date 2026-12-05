@@ -72,3 +72,15 @@ def test_returning_an_unknown_loan_fails_and_changes_nothing(db):
         return_book(db, 99, TODAY)
 
     assert get_book(db)["available_copies"] == 1
+
+
+
+def test_loan_stays_active_if_the_copy_cannot_be_put_back(db):
+    # inconsistent data: the book says all copies are already on the shelf
+    loan_id = make_loan(db, total=2, available=2)
+
+    with pytest.raises(LibraryError):
+        return_book(db, loan_id, TODAY)
+
+    assert get_loan(db, loan_id)["return_date"] is None
+    assert get_book(db)["available_copies"] == 2
