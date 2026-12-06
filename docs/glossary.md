@@ -18,3 +18,5 @@ The team uses these words with exactly these meanings in stories, code and tests
 | **Return date** | The day the book was returned. Empty for active loans. | `return_date` |
 | **Overdue** | An active loan whose due date is before today. | `is_overdue` |
 | **Borrowing history** | All loans of one member, active and returned. | — |
+| **Stock bounds** | A book's available copies must be between zero and its total copies, inclusive. | `0 <= available_copies <= total_copies` |
+| **Loan transaction** | The loan and its stock change are saved together, or both are rolled back. | SQLite transaction |

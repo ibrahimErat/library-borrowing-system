@@ -75,4 +75,15 @@ classDiagram
 - **Decision:** (a) Flask + SQLite.
 - **Consequences:** + one language (Python), fast setup, no server needed for the database, easy to test with pytest. − Less suitable for many simultaneous users; acceptable for the semester scope.
 
-*(Sprint 2 adds an ADR based on a quality scenario.)*
+### ADR-002: Preserve available copy counts (Sprint 2)
+
+**QS-01 (data integrity)**
+
+| Trigger | Environment | Response | Measure |
+|---|---|---|---|
+| A member borrows the last copy, tries to borrow when no copies remain, or tries to return a loan twice. | The Flask app uses SQLite with an initialized catalogue. | A valid loan operation updates the loan and stock together. An invalid operation leaves both unchanged. | Zero committed books have available copies below zero or above total copies. A rejected operation changes zero loan or book rows. |
+
+- **Option A:** Validate in Python only. This gives clear application errors, but another write path can bypass the checks.
+- **Option B:** Keep application validation, add a SQLite constraint, and use one transaction per loan operation. The database enforces stock bounds even when application validation is bypassed.
+- **Decision:** Choose option B. SQLite enforces `CHECK (available_copies BETWEEN 0 AND total_copies)`. Lending owns the transaction for each borrow or return, and Catalog must leave the stock write in that transaction so a later failure can roll back both changes.
+- **Consequences:** New databases enforce the bounds for inserts and updates. Existing database files require a schema migration to gain the constraint. Disposable demo databases can be rebuilt with `flask --app app init-db` and reseeded, which deletes their data. Loan transaction behavior still needs to be verified against the integrated borrow and return changes.

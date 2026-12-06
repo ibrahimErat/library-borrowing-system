@@ -10,7 +10,7 @@ CREATE TABLE book (
   title TEXT NOT NULL,
   author TEXT NOT NULL,
   total_copies INTEGER NOT NULL CHECK (total_copies >= 1),
-  available_copies INTEGER NOT NULL
+  available_copies INTEGER NOT NULL CHECK (available_copies BETWEEN 0 AND total_copies)
 );
 
 CREATE TABLE member (
