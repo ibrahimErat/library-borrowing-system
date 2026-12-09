@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+
+{% block content %}
+<h1>Members</h1>
+
+<p><a class="button" href="{{ url_for('members.new_member') }}">Register a member</a></p>
+
+{% if members %}
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+    {% for member in members %}
+    <tr>
+        <td>{{ member.name }}</td>
+        <td>{{ member.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No members yet</p>
+{% endif %}
+{% endblock %}

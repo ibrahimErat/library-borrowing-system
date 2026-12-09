@@ -87,3 +87,29 @@ classDiagram
 - **Option B:** Keep application validation, add a SQLite constraint, and use one transaction per loan operation. The database enforces stock bounds even when application validation is bypassed.
 - **Decision:** Choose option B. SQLite enforces `CHECK (available_copies BETWEEN 0 AND total_copies)`. Lending owns the transaction for each borrow or return, and Catalog must leave the stock write in that transaction so a later failure can roll back both changes.
 - **Consequences:** New databases enforce the bounds for inserts and updates. Existing database files require a schema migration to gain the constraint. Disposable demo databases can be rebuilt with `flask --app app init-db` and reseeded, which deletes their data. Loan transaction behavior still needs to be verified against the integrated borrow and return changes.
+
+## Sprint 2: Catalog and Lending Context
+
+The catalog module manages book information and copy availability. Flask routes communicate with the catalog functions, which interact with the SQLite database.
+
+```mermaid
+flowchart LR
+    U["Student / Librarian"] --> R["Flask book routes<br/>app/routes/books.py"]
+    R --> C["Catalog logic<br/>app/catalog.py"]
+    C --> DB[("SQLite<br/>Book · Loan")]
+    T["pytest tests"] -.-> C
+```
+
+### Copy Management
+
+- `take_copy()` decreases the available copies when a book is borrowed.
+- `put_back_copy()` increases the available copies when a book is returned.
+- The system prevents borrowing when no copies are available.
+- The system prevents returning more copies than the total number of copies.
+- Missing books raise a LibraryError.
+
+### Catalog decision: copy availability (see ADR-002)
+
+- **Context:** The system must maintain correct book availability during borrowing and returning.
+- **Decision:** Keep copy management rules in the catalog domain logic and use conditional SQL updates.
+- **Consequences:** Prevents invalid copy counts, keeps business rules separate from routes, and allows automated testing.
