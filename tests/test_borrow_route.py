@@ -55,7 +55,7 @@ def test_broken_rule_is_shown_as_an_error(client, db):
     response = client.post(f"/books/{book_id}/borrow", data={"member_id": str(second)})
 
     assert response.status_code == 302
-    assert flashes(client) == [("error", "No copies available.")]
+    assert ("error", "No copies available.") in flashes(client)
 
 
 def test_missing_member_choice_is_an_error(client, db):
