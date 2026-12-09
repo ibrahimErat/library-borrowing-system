@@ -84,3 +84,30 @@ def delete_book(db, book_id):
         db.execute("DELETE FROM loan WHERE book_id = ?", (book_id,))
         db.execute("DELETE FROM book WHERE id = ?", (book_id,))
     return book["title"]
+
+def take_copy(db, book_id):
+    """Take one available copy of a book."""
+    with db:
+        cursor = db.execute(
+            "UPDATE book SET available_copies = available_copies - 1 "
+            "WHERE id = ? AND available_copies > 0",
+            (book_id,),
+        )
+
+    if cursor.rowcount == 0:
+        get_book(db, book_id)
+        raise LibraryError("No copies available.")
+
+
+def put_back_copy(db, book_id):
+    """Return one borrowed copy of a book."""
+    with db:
+        cursor = db.execute(
+            "UPDATE book SET available_copies = available_copies + 1 "
+            "WHERE id = ? AND available_copies < total_copies",
+            (book_id,),
+        )
+
+    if cursor.rowcount == 0:
+        get_book(db, book_id)
+        raise LibraryError("No borrowed copies to return.")

@@ -76,3 +76,29 @@ classDiagram
 - **Consequences:** + one language (Python), fast setup, no server needed for the database, easy to test with pytest. − Less suitable for many simultaneous users; acceptable for the semester scope.
 
 *(Sprint 2 adds an ADR based on a quality scenario.)*
+
+## Sprint 2: Catalog and Lending Context
+
+The catalog module manages book information and copy availability. Flask routes communicate with the catalog functions, which interact with the SQLite database.
+
+```mermaid
+flowchart LR
+    U["Student / Librarian"] --> R["Flask book routes<br/>app/routes/books.py"]
+    R --> C["Catalog logic<br/>app/catalog.py"]
+    C --> DB[("SQLite<br/>Book · Loan")]
+    T["pytest tests"] -.-> C
+```
+
+### Copy Management
+
+- `take_copy()` decreases the available copies when a book is borrowed.
+- `put_back_copy()` increases the available copies when a book is returned.
+- The system prevents borrowing when no copies are available.
+- The system prevents returning more copies than the total number of copies.
+- Missing books raise a LibraryError.
+
+### ADR-002: Copy Availability and Data Integrity
+
+- **Context:** The system must maintain correct book availability during borrowing and returning.
+- **Decision:** Keep copy management rules in the catalog domain logic and use conditional SQL updates.
+- **Consequences:** Prevents invalid copy counts, keeps business rules separate from routes, and allows automated testing.
