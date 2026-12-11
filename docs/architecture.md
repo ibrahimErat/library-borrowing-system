@@ -86,7 +86,7 @@ classDiagram
 - **Option A:** Validate in Python only. This gives clear application errors, but another write path can bypass the checks.
 - **Option B:** Keep application validation, add a SQLite constraint, and use one transaction per loan operation. The database enforces stock bounds even when application validation is bypassed.
 - **Decision:** Choose option B. SQLite enforces `CHECK (available_copies BETWEEN 0 AND total_copies)`. Lending owns the transaction for each borrow or return, and Catalog must leave the stock write in that transaction so a later failure can roll back both changes.
-- **Consequences:** New databases enforce the bounds for inserts and updates. Existing database files require a schema migration to gain the constraint. Disposable demo databases can be rebuilt with `flask --app app init-db` and reseeded, which deletes their data. Loan transaction behavior still needs to be verified against the integrated borrow and return changes.
+- **Consequences:** New databases enforce the bounds for inserts and updates. Existing database files require a schema migration to gain the constraint. Disposable demo databases can be rebuilt with `flask --app app init-db` and reseeded, which deletes their data. The copy helpers do not commit. Callers must wrap the stock change and loan write in the same `with db:` block. Tests force a later write to fail and check that both changes roll back. Verify the complete lending flows again after integration.
 
 ## Sprint 2: Catalog and Lending Context
 

@@ -11,7 +11,7 @@ The team uses these words with exactly these meanings in stories, code and tests
 | **Librarian** | Staff user who manages books and members and monitors loans. | — |
 | **Loan** | The record that one member borrowed one copy of one book. | `Loan` |
 | **Active loan** | A loan that has not been returned yet (no return date). | `is_active` |
-| **Borrow** | Creating a new loan for a member and a book. | `borrow()` |
+| **Borrow** | Creating a new loan for a member and a book. | `borrow_book()` |
 | **Return** | Closing an active loan by setting its return date. | `return_book()` |
 | **Borrow date** | The day the loan was created. | `borrow_date` |
 | **Due date** | The day the book must be returned: borrow date + 14 days. | `due_date` |
