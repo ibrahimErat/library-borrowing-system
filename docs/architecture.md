@@ -75,7 +75,18 @@ classDiagram
 - **Decision:** (a) Flask + SQLite.
 - **Consequences:** + one language (Python), fast setup, no server needed for the database, easy to test with pytest. − Less suitable for many simultaneous users; acceptable for the semester scope.
 
-*(Sprint 2 adds an ADR based on a quality scenario.)*
+### ADR-002: Preserve available copy counts (Sprint 2)
+
+**QS-01 (data integrity)**
+
+| Trigger | Environment | Response | Measure |
+|---|---|---|---|
+| A member borrows the last copy, tries to borrow when no copies remain, or tries to return a loan twice. | The Flask app uses SQLite with an initialized catalogue. | A valid loan operation updates the loan and stock together. An invalid operation leaves both unchanged. | Zero committed books have available copies below zero or above total copies. A rejected operation changes zero loan or book rows. |
+
+- **Option A:** Validate in Python only. This gives clear application errors, but another write path can bypass the checks.
+- **Option B:** Keep application validation, add a SQLite constraint, and use one transaction per loan operation. The database enforces stock bounds even when application validation is bypassed.
+- **Decision:** Choose option B. SQLite enforces `CHECK (available_copies BETWEEN 0 AND total_copies)`. Lending owns the transaction for each borrow or return, and Catalog must leave the stock write in that transaction so a later failure can roll back both changes.
+- **Consequences:** New databases enforce the bounds for inserts and updates. Existing database files require a schema migration to gain the constraint. Disposable demo databases can be rebuilt with `flask --app app init-db` and reseeded, which deletes their data. The copy helpers do not commit. Callers must wrap the stock change and loan write in the same `with db:` block. Tests force a later write to fail and check that both changes roll back. Verify the complete lending flows again after integration.
 
 ## Sprint 2: Catalog and Lending Context
 
@@ -97,7 +108,7 @@ flowchart LR
 - The system prevents returning more copies than the total number of copies.
 - Missing books raise a LibraryError.
 
-### ADR-002: Copy Availability and Data Integrity
+### Catalog decision: copy availability (see ADR-002)
 
 - **Context:** The system must maintain correct book availability during borrowing and returning.
 - **Decision:** Keep copy management rules in the catalog domain logic and use conditional SQL updates.
