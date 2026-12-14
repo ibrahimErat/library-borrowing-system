@@ -254,6 +254,16 @@ It will evaluate:
 
 Each member's contributions will be updated with GitHub issue, pull request, and review links throughout the semester.
 
+### Mert Gumus: contributions and reviews
+
+| Sprint | Work | Issue | Pull request |
+|---|---|---|---|
+| 0 | Team agreement and Definition of Done | [#4](https://github.com/ibrahimErat/library-borrowing-system/issues/4) | [#8](https://github.com/ibrahimErat/library-borrowing-system/pull/8) |
+| 1 | US-01 Add a book (`add_book`, `/books/new`, tests) | [#15](https://github.com/ibrahimErat/library-borrowing-system/issues/15) | [#33](https://github.com/ibrahimErat/library-borrowing-system/pull/33) |
+| 2 | US-07 Return a book (`lending.return_book`, `POST /loans/<id>/return`) | [#21](https://github.com/ibrahimErat/library-borrowing-system/issues/21) | [#34](https://github.com/ibrahimErat/library-borrowing-system/pull/34) |
+
+Reviews written: [#26](https://github.com/ibrahimErat/library-borrowing-system/pull/26) (README usernames and board links).
+
 ## I. References and Reproduction
 
 ### Project Resources

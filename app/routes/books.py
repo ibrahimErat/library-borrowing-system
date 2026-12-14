@@ -1,7 +1,11 @@
+from datetime import date
+
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from app.db import get_db
 from app.catalog import add_book, delete_book, get_book, list_books, update_book
 from app.errors import LibraryError
+from app.lending import borrow_book
+from app.members import get_member, list_members
 
 bp = Blueprint("books", __name__)
 
@@ -32,7 +36,9 @@ def _read_book_form():
 def books_list():
     db = get_db()
     books = list_books(db)
-    return render_template("books/list.html", books=books)
+    return render_template(
+        "books/list.html", books=books, members=list_members(db)
+    )
 
 
 @bp.route("/books/new", methods=["GET", "POST"])
@@ -82,4 +88,29 @@ def delete(book_id):
         flash(str(error), "error")
     else:
         flash(f"Deleted '{title}'.", "success")
+    return redirect("/books")
+
+
+@bp.post("/books/<int:book_id>/borrow")
+def borrow(book_id):
+    db = get_db()
+    try:
+        member_id = int(request.form.get("member_id", ""))
+    except ValueError:
+        flash("Choose a member who borrows the book.", "error")
+        return redirect("/books")
+
+    try:
+        loan_id = borrow_book(db, member_id, book_id, date.today())
+    except LibraryError as error:
+        flash(str(error), "error")
+        return redirect("/books")
+
+    loan = db.execute("SELECT due_date FROM loan WHERE id = ?", (loan_id,)).fetchone()
+    member = get_member(db, member_id)
+    book = get_book(db, book_id)
+    flash(
+        f"{member['name']} borrowed '{book['title']}'. Due date: {loan['due_date']}.",
+        "success",
+    )
     return redirect("/books")
