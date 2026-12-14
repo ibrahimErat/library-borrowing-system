@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Overdue loans{% endblock %}
+
+{% block content %}
+<h1>Overdue loans</h1>
+
+{% if loans %}
+<table>
+    <tr>
+        <th>Member</th>
+        <th>Email</th>
+        <th>Book</th>
+        <th>Due date</th>
+        <th>Days overdue</th>
+    </tr>
+    {% for loan in loans %}
+    <tr>
+        <td>{{ loan.member_name }}</td>
+        <td>{{ loan.member_email }}</td>
+        <td>{{ loan.book_title }}</td>
+        <td>{{ loan.due_date }}</td>
+        <td>{{ loan.days_overdue }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No overdue loans</p>
+{% endif %}
+{% endblock %}
