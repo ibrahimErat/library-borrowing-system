@@ -1,11 +1,17 @@
 from datetime import date
 
-from flask import Blueprint, flash, redirect
+from flask import Blueprint, flash, redirect, render_template
 from app.db import get_db
 from app.errors import LibraryError
-from app.lending import return_book
+from app.lending import overdue_loans, return_book
 
 bp = Blueprint("loans", __name__)
+
+
+@bp.get("/loans/overdue")
+def overdue():
+    loans = overdue_loans(get_db(), date.today())
+    return render_template("loans/overdue.html", loans=loans)
 
 
 @bp.post("/loans/<int:loan_id>/return")
