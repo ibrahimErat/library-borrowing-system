@@ -113,3 +113,34 @@ flowchart LR
 - **Context:** The system must maintain correct book availability during borrowing and returning.
 - **Decision:** Keep copy management rules in the catalog domain logic and use conditional SQL updates.
 - **Consequences:** Prevents invalid copy counts, keeps business rules separate from routes, and allows automated testing.
+
+### Context map: Catalog, Members and Lending
+
+Added at the end of Sprint 2 to complete the sketch above with the Lending side.
+
+```mermaid
+flowchart LR
+    subgraph Catalog["Catalog context (app/catalog.py)"]
+        B[("book")]
+    end
+    subgraph Members["Members context (app/members.py)"]
+        M[("member")]
+    end
+    subgraph Lending["Lending context (app/lending.py)"]
+        L[("loan")]
+    end
+    Lending -- "take_copy(book_id) / put_back_copy(book_id)" --> Catalog
+    Lending -- "get_member(member_id)" --> Members
+    Lending -- "get_book(book_id)" --> Catalog
+```
+
+| Context | Owns | Offers to others | Uses |
+|---|---|---|---|
+| Catalog | `book` table: title, author, total and available copies | `get_book`, `take_copy`, `put_back_copy` | — |
+| Members | `member` table: name, unique email | `get_member` | — |
+| Lending | `loan` table: borrow, due and return dates | `borrow_book`, `return_book`, `active_loan_count` | Catalog and Members, by id only |
+
+- **What crosses the boundary:** only ids (`book_id`, `member_id`) and `LibraryError`. Lending never reads or writes book columns directly; it asks Catalog to take or put back a copy.
+- **Rules per context:** BR01 and BR05/BR06 (copy bounds) live in Catalog. BR02 (three active loans) and BR03 (14-day period) live in Lending.
+- **When borrowing fails:** if any rule fails, Lending raises `LibraryError` before or inside one `with db:` block, so no loan is created and the copy count is unchanged (ADR-002).
+- **Relationship:** Lending is downstream of Catalog and Members (customer/supplier). One shared SQLite database is kept on purpose; the boundary is enforced in code, not by separate databases.
