@@ -56,3 +56,5 @@ Member registration (#37) and copy management (#38) merged on 9 December. Stock 
 **Proposed action:** The Scrum Master checks pending reviews daily and asks for a backup reviewer after 24 hours. At the next review, compare each PR opening time with its first review. **Agreed action for Sprint 3:** If a PR has no review 24 hours after it is opened, the Scrum Master (Dinkinesh in Sprint 3) names a backup reviewer in the team chat. Measure: every Sprint 3 PR gets its first review within 48 hours, checked at the Sprint 3 review.
 
 These notes were collected by İbrahim (PO) and Yiğidhan (SM) and shared with the team in the group chat on 14 December.
+
+**Note on this record:** the closing update ([PR #43](https://github.com/ibrahimErat/library-borrowing-system/pull/43)) was merged by İbrahim without a second review, so that Checkpoint 03 could be submitted on 14 December, one day after its due date. It changes documentation only. The team was asked to read it and report any disagreement in the group chat; corrections go in a follow-up PR.
