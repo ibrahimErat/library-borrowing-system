@@ -6,7 +6,7 @@ Transaction rule (ADR-002): the stock change and the loan change are saved
 in the same `with db:` block, so they are committed or rolled back together.
 Dates are passed in as `today` (a datetime.date), so the rules can be tested.
 """
-from datetime import timedelta
+from datetime import date, timedelta
 
 from . import catalog
 from .errors import LibraryError
@@ -67,3 +67,28 @@ def return_book(db, loan_id, today):
             "UPDATE loan SET return_date = ? WHERE id = ?",
             (today.isoformat(), loan_id),
         )
+
+
+def overdue_loans(db, today):
+    """Return the overdue loans, the most overdue first (US-09).
+
+    A loan is overdue when it is not returned and today is after its due
+    date (BR04). A loan due today is not overdue yet. Each row has
+    loan_id, member_name, member_email, book_title, due_date and
+    days_overdue.
+    """
+    rows = db.execute(
+        "SELECT loan.id AS loan_id, member.name AS member_name,"
+        " member.email AS member_email, book.title AS book_title,"
+        " loan.due_date"
+        " FROM loan"
+        " JOIN member ON member.id = loan.member_id"
+        " JOIN book ON book.id = loan.book_id"
+        " WHERE loan.return_date IS NULL AND loan.due_date < ?"
+        " ORDER BY loan.due_date, loan.id",
+        (today.isoformat(),),
+    ).fetchall()
+    return [
+        dict(row, days_overdue=(today - date.fromisoformat(row["due_date"])).days)
+        for row in rows
+    ]
