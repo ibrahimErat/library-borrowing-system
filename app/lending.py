@@ -2,6 +2,8 @@
 
 Boundary rule (DDD): this module never changes the book table itself.
 It only calls catalog.take_copy / catalog.put_back_copy.
+Transaction rule (ADR-002): the stock change and the loan change are saved
+in the same `with db:` block, so they are committed or rolled back together.
 Dates are passed in as `today` (a datetime.date), so the rules can be tested.
 """
 from datetime import timedelta
@@ -33,12 +35,13 @@ def borrow_book(db, member_id, book_id, today):
     if active_loan_count(db, member_id) >= MAX_ACTIVE_LOANS:
         raise LibraryError("A member can have at most three active loans.")
 
-    catalog.take_copy(db, book_id)  # BR01 and BR05
     due_date = today + timedelta(days=LOAN_PERIOD_DAYS)
     with db:
+        catalog.take_copy(db, book_id)  # BR01 and BR05
         cursor = db.execute(
             "INSERT INTO loan (member_id, book_id, borrow_date, due_date)"
             " VALUES (?, ?, ?, ?)",
             (member_id, book_id, today.isoformat(), due_date.isoformat()),
         )
     return cursor.lastrowid
+

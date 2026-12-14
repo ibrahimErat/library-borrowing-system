@@ -1,4 +1,5 @@
 """US-06 Borrow a book (#20): business rules BR01, BR02, BR03 and BR05."""
+import sqlite3
 from datetime import date
 
 import pytest
@@ -112,4 +113,33 @@ def test_unknown_book_cannot_be_borrowed(db, member_id):
     with pytest.raises(LibraryError, match="not found"):
         borrow_book(db, member_id, 999, TODAY)
 
+    assert loan_count(db) == 0
+
+
+class FailingLoanInsert:
+    """Wraps the connection and makes the loan INSERT fail."""
+
+    def __init__(self, db):
+        self.db = db
+
+    def __enter__(self):
+        return self.db.__enter__()
+
+    def __exit__(self, *args):
+        return self.db.__exit__(*args)
+
+    def execute(self, sql, *params):
+        if sql.startswith("INSERT INTO loan"):
+            raise sqlite3.OperationalError("simulated failure")
+        return self.db.execute(sql, *params)
+
+
+def test_a_failed_loan_write_also_rolls_back_the_copy(db, member_id):
+    # ADR-002: the copy and the loan are saved together or not at all.
+    book_id = add_book(db, "Dune", "Frank Herbert", 1)
+
+    with pytest.raises(sqlite3.OperationalError):
+        borrow_book(FailingLoanInsert(db), member_id, book_id, TODAY)
+
+    assert get_book(db, book_id)["available_copies"] == 1
     assert loan_count(db) == 0
