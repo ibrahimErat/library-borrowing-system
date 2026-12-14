@@ -18,6 +18,7 @@ A student can be registered as a member, borrow a book, and return it, with BR01
 | US-07 Return a book | Mert | [PR #34](https://github.com/ibrahimErat/library-borrowing-system/pull/34), reviewed by Yiğidhan and İbrahim |
 | QS-01 and ADR-002 | Yiğidhan | [PR #40](https://github.com/ibrahimErat/library-borrowing-system/pull/40) (backup review by İbrahim) and [ADR-002](../architecture.md#adr-002-preserve-available-copy-counts-sprint-2) |
 
+| Context map (Catalog, Members, Lending) | İbrahim, completing Dinkinesh's sketch | [architecture.md](../architecture.md#context-map-catalog-members-and-lending) |
 | Contribution check (Lab 10) | İbrahim (PO) | [sprint-2-contributions.md](sprint-2-contributions.md), [PR #42](https://github.com/ibrahimErat/library-borrowing-system/pull/42) |
 
 **Result:** the sprint goal is met. US-05, US-06 and US-07 are merged and their issues are closed. 124 tests pass on `main` and [CI is green](https://github.com/ibrahimErat/library-borrowing-system/actions/runs/49282594415).
@@ -44,7 +45,7 @@ This matches QS-01: a rejected operation changed zero rows, and the stock stayed
 ## Backlog changes
 
 - A **Return** button in the UI is not part of US-07's acceptance criteria and was not built. It is added to US-10 (borrowing history) for Sprint 3, so a librarian can return a book from the member's loan list.
-- The Lending side of the context sketch in `architecture.md` is still missing and moves to Sprint 3 (owner: Dinkinesh).
+- The Lending side of the context sketch was not delivered during the sprint. İbrahim added the context map (Catalog, Members, Lending) to `architecture.md` when closing the sprint, because it is part of the Sprint 2 evidence.
 
 ## Sprint review and retrospective
 

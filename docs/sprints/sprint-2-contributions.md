@@ -31,7 +31,7 @@ Every member has at least one merged feature or document with their own commits.
 1. **Reviews are uneven.** İbrahim and Yiğidhan gave 10 of the 15 approvals. Dinkinesh and Abubakr gave one each. Two assigned Sprint 2 reviews (#40 by Mert, #41 by Dinkinesh) are still open, more than 48 hours after the request.
 2. **Pull requests without feature code.** #29, #31 and #32 (Abubakr) contained no new feature code and were merged by their author without an approval. #29 also merged #28 into `main` before its review. Abubakr's later PRs (#35, #37) were done correctly: tests first, a clear description and an approved review.
 3. **Work taken over.** US-02 was finished by İbrahim in #36 because #14 was not updated for a week. Integration and merge conflict resolution (#30, #33, #35, #40) were also done mostly by İbrahim.
-4. **Context sketch incomplete.** The Sprint 2 sketch in `architecture.md` shows the Catalog side only. The Lending side is still missing.
+4. **Context sketch incomplete.** Dinkinesh's Sprint 2 sketch showed the Catalog side only. İbrahim added the full context map when closing the sprint (#43).
 
 ## Actions
 
@@ -40,4 +40,3 @@ Every member has at least one merged feature or document with their own commits.
 | Finish the two open Sprint 2 reviews (#40, #41). If there is no review within 24 hours, ask a backup reviewer (retro action). | Yiğidhan (SM) | Both PRs merged before Sprint 3 work starts |
 | Each member gives at least two written reviews in Sprint 3. | All, checked by Dinkinesh (Sprint 3 SM) | Count in the Sprint 3 contribution check |
 | No PR is merged without an approval from another member. | All | Zero self-merged PRs in Sprint 3 |
-| Add the Lending side to the context sketch. | Dinkinesh | Merged before the Sprint 3 review |
