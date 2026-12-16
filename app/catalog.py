@@ -10,6 +10,19 @@ def list_books(db):
     return [dict(row) for row in rows]
 
 
+def search_books(db, query):
+    """Return books whose title or author contains the query, ignoring case."""
+    query = query.strip().casefold()
+    rows = db.execute(
+        "SELECT id, title, author, total_copies, available_copies "
+        "FROM book ORDER BY title"
+    )
+    return [
+        row for row in rows
+        if query in row["title"].casefold() or query in row["author"].casefold()
+    ]
+
+
 def get_book(db, book_id):
     """Return one book by its ID. Raises LibraryError if it does not exist."""
     row = db.execute(
