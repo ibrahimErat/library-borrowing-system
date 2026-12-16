@@ -67,3 +67,15 @@ def return_book(db, loan_id, today):
             "UPDATE loan SET return_date = ? WHERE id = ?",
             (today.isoformat(), loan_id),
         )
+
+
+def member_history(db, member_id):
+    """All loans of one member: active loans first, then returned ones, newest first."""
+    return db.execute(
+        "SELECT loan.id, loan.book_id, book.title, book.author,"
+        " loan.borrow_date, loan.due_date, loan.return_date"
+        " FROM loan JOIN book ON book.id = loan.book_id"
+        " WHERE loan.member_id = ?"
+        " ORDER BY loan.return_date IS NOT NULL, loan.borrow_date DESC, loan.id DESC",
+        (member_id,),
+    ).fetchall()
