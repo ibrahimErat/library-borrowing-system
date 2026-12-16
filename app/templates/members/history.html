@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}History of {{ member.name }}{% endblock %}
+
+{% block content %}
+<h1>Borrowing history of {{ member.name }}</h1>
+
+{% if loans %}
+<table>
+    <tr>
+        <th>Book</th>
+        <th>Borrowed</th>
+        <th>Due</th>
+        <th>Returned</th>
+        <th></th>
+    </tr>
+    {% for loan in loans %}
+    <tr>
+        <td>{{ loan.title }}</td>
+        <td>{{ loan.borrow_date }}</td>
+        <td>{{ loan.due_date }}</td>
+        <td>{{ loan.return_date or "Not returned" }}</td>
+        <td>
+            {% if not loan.return_date %}
+            <form method="post" action="{{ url_for('loans.return_loan', loan_id=loan.id) }}">
+                <button type="submit">Return</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No loans yet</p>
+{% endif %}
+
+<p><a href="{{ url_for('members.members_list') }}">Back to members</a></p>
+{% endblock %}

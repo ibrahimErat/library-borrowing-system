@@ -92,3 +92,15 @@ def overdue_loans(db, today):
         dict(row, days_overdue=(today - date.fromisoformat(row["due_date"])).days)
         for row in rows
     ]
+
+
+def member_history(db, member_id):
+    """All loans of one member: active loans first, then returned ones, newest first."""
+    return db.execute(
+        "SELECT loan.id, loan.book_id, book.title, book.author,"
+        " loan.borrow_date, loan.due_date, loan.return_date"
+        " FROM loan JOIN book ON book.id = loan.book_id"
+        " WHERE loan.member_id = ?"
+        " ORDER BY loan.return_date IS NOT NULL, loan.borrow_date DESC, loan.id DESC",
+        (member_id,),
+    ).fetchall()

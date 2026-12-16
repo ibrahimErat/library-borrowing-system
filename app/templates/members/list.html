@@ -11,11 +11,13 @@
     <tr>
         <th>Name</th>
         <th>Email</th>
+        <th></th>
     </tr>
     {% for member in members %}
     <tr>
         <td>{{ member.name }}</td>
         <td>{{ member.email }}</td>
+        <td><a href="{{ url_for('members.history', member_id=member.id) }}">History</a></td>
     </tr>
     {% endfor %}
 </table>
