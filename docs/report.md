@@ -217,9 +217,24 @@ Book management is handled separately from borrowing operations to keep the syst
 
 ### Testing Strategy
 
-We will use automated unit tests to check business rules and route tests to check website functionality.
+The project uses pytest for automated testing to verify business rules, database operations, and website functionality.
 
-GitHub Actions will automatically execute tests when code is pushed or a pull request is created.
+**Testing methods:**
+
+- Unit testing: verifies individual functions and business rules.
+- Integration testing: checks database operations and Flask routes.
+- Regression testing: ensures existing features continue to work after changes.
+- Performance testing: checks that searching 1,000 books takes less than one second.
+- Exploratory testing: manually checks the application to identify unexpected problems.
+- Continuous Integration: GitHub Actions automatically runs tests on pull requests.
+
+**Testing results:**
+
+PR #46 successfully passed all 131 automated tests in 1.16 seconds, including the book search performance test.
+
+Any bugs discovered during exploratory testing will be recorded as GitHub issues. Final testing results will be added after release candidate validation.
+
+
 
 ### CI/CD
 
