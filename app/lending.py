@@ -12,7 +12,7 @@ from . import catalog
 from .errors import LibraryError
 from .members import get_member
 
-LOAN_PERIOD_DAYS = 14   # BR03
+LOAN_PERIOD_DAYS = 15   # BR03
 MAX_ACTIVE_LOANS = 3    # BR02
 
 
