@@ -6,19 +6,41 @@ Used for the Sprint 3 review and the final demo (Lab 15). The journeys J1–J3 a
 
 ## 1. Before the demo
 
-Do this at least 15 minutes before the start.
+Do this at least 15 minutes before the start. For the release check, use the tag that is being tested (for example `v1.0-rc1`); for the final demo, use `v1.0`.
+
+**macOS and Linux (Terminal):**
 
 ```bash
 git clone https://github.com/ibrahimErat/library-borrowing-system.git
 cd library-borrowing-system
+git checkout v1.0-rc1            # the version being tested; skip this to use the latest main
 python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 flask --app app init-db          # deletes existing data
 flask --app app seed --demo      # sample data plus one overdue loan
 pytest -q                        # all tests must pass
 flask --app app run
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/ibrahimErat/library-borrowing-system.git
+cd library-borrowing-system
+git checkout v1.0-rc1            # the version being tested; skip this to use the latest main
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+flask --app app init-db          # deletes existing data
+flask --app app seed --demo      # sample data plus one overdue loan
+pytest -q                        # all tests must pass
+flask --app app run
+```
+
+If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first. This only affects the open window.
+
+`git checkout v1.0-rc1` shows a "detached HEAD" message. That is expected: you are looking at the tagged version, not a branch.
 
 Open http://127.0.0.1:5000.
 
@@ -57,7 +79,7 @@ The sample data has 10 books, 3 members and one loan: John Smith has *Crime and 
 |---|---|
 | The data is wrong or a step was done twice | Stop the app, run `flask --app app init-db` and `flask --app app seed --demo`, start it again (about 10 seconds) |
 | "Address already in use" (on a Mac, AirPlay often uses port 5000) | `flask --app app run --port 5001` and open http://127.0.0.1:5001 |
-| The app does not start | `git switch main && git pull`, activate `.venv`, run `pip install -r requirements.txt` again |
+| The app does not start | Check the version with `git describe --tags`, activate `.venv` again, run `pip install -r requirements.txt` again |
 | A page shows an error | Say what was expected, show the test that covers this step, continue with the next journey, and log a bug issue afterwards |
 | The presenter's computer or connection fails | The second member shares the screen and continues from the same step |
 
@@ -68,7 +90,8 @@ Follow section 1 exactly as written, then do J1 steps 1–2, J2 steps 1–2 and 
 | Date | Member | System | Version | Clone to running app | Result |
 |---|---|---|---|---|---|
 | 16 December 2026 | İbrahim Erat | macOS, new clone and new virtual environment | Development version: `main` together with #46, #49 and the PR that adds this file | Under 1 minute | Passed: all steps of J1–J3, 158 tests |
-| — | Another member | — | `v1.0-rc1` | — | Not done yet |
+| 16 December 2026 | Yiğidhan Soytürk | Windows | Development version: #50 together with #46 (search) | Not measured | Passed: 158 tests; search, borrowing, history, return and the overdue page checked ([review on #50](https://github.com/ibrahimErat/library-borrowing-system/pull/50)) |
+| — | Another member | — | `v1.0-rc1` (with `git checkout v1.0-rc1`) | — | Not done yet |
 
 GitHub Actions repeats the setup on a clean Linux machine for every pull request (the `smoke` job). It does not replace the test on another member's computer.
 
@@ -76,6 +99,6 @@ GitHub Actions repeats the setup on a clean Linux machine for every pull request
 
 1. All Sprint 3 features are merged, CI on `main` is green and no open bug blocks a journey.
 2. Tag the release candidate: `git tag -a v1.0-rc1 -m "Release candidate 1"` and `git push origin v1.0-rc1`.
-3. Another member does the smoke test in section 6 with this tag.
+3. Another member does the smoke test in section 6 with this tag: clone, then `git checkout v1.0-rc1`, then follow section 1 for their system.
 4. Fix the problems found, each with its own pull request. If anything changed, tag `v1.0-rc2` and repeat step 3.
 5. Tag the final version as `v1.0`.
