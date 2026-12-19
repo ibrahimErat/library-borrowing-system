@@ -234,7 +234,7 @@ It has two jobs, which run on every pull request and on every push to `main`:
 | `test` | Runs all automated tests and keeps a test report for each run. |
 | `smoke` | Follows the README on a clean machine, starts the app and opens the main pages. |
 
-The merge rule and the procedure for a broken `main` are in `docs/team-agreement.md`, section 11. Branch protection on `main` requires a passing `test` job and one approval.
+The merge rule and the procedure for a broken `main` are in `docs/team-agreement.md`, section 11. Branch protection on `main` requires one approval and a passing `test` job. The `smoke` job became a required check too when this CI change was merged, because GitHub can only require a job after it exists on `main`.
 
 #### Evidence: a failing CI run and its fix
 
