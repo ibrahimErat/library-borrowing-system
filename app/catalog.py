@@ -61,6 +61,18 @@ def add_book(db, title, author, total_copies):
     return cursor.lastrowid
 
 
+def check_can_delete(db, book_id, title):
+    """Raise LibraryError if the book still has an active loan."""
+    active_loans = db.execute(
+        "SELECT COUNT(*) FROM loan WHERE book_id = ? AND return_date IS NULL",
+        (book_id,),
+    ).fetchone()[0]
+    if active_loans > 0:
+        raise LibraryError(
+            f"'{title}' cannot be deleted because it has an active loan."
+        )
+
+
 def delete_book(db, book_id):
     """Delete a book that has no active loans and return its title.
 
@@ -71,14 +83,7 @@ def delete_book(db, book_id):
     if book is None:
         raise LibraryError("Book not found.")
 
-    active_loans = db.execute(
-        "SELECT COUNT(*) FROM loan WHERE book_id = ? AND return_date IS NULL",
-        (book_id,),
-    ).fetchone()[0]
-    if active_loans > 0:
-        raise LibraryError(
-            f"'{book['title']}' cannot be deleted because it has an active loan."
-        )
+    check_can_delete(db, book_id, book["title"])
 
     with db:
         db.execute("DELETE FROM loan WHERE book_id = ?", (book_id,))
