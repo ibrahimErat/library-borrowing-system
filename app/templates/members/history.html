@@ -22,6 +22,7 @@
         <td>
             {% if not loan.return_date %}
             <form method="post" action="{{ url_for('loans.return_loan', loan_id=loan.id) }}">
+                <input type="hidden" name="member_id" value="{{ member.id }}">
                 <button type="submit">Return</button>
             </form>
             {% endif %}
