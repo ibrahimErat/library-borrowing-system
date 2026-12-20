@@ -99,6 +99,8 @@ The original requirement **FR06 "Manage books"** was too large for one issue. It
 
 - Shows each loan with borrow date, due date and return date (or "Not returned").
 - Active loans are shown first.
+- Active loans have a Return button.
+- Decision (Product Owner, 15 December 2026): deleting a book also deletes its returned loans, so the history of a deleted book is not kept. This is a known limitation. A book with an active loan cannot be deleted (US-04).
 
 ### US-11 Log in with a role (stretch)
 *As a user, I want to log in as a student or librarian so that I only see the actions for my role.*
