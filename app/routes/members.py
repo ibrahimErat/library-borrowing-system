@@ -1,8 +1,9 @@
-from flask import Blueprint, flash, redirect, render_template, request
+from flask import Blueprint, abort, flash, redirect, render_template, request
 
 from app.db import get_db
 from app.errors import LibraryError
-from app.members import list_members, register_member
+from app.lending import member_history
+from app.members import get_member, list_members, register_member
 
 bp = Blueprint("members", __name__)
 
@@ -30,3 +31,15 @@ def new_member():
 
     flash("Member registered.", "success")
     return redirect("/members")
+
+
+@bp.get("/members/<int:member_id>/history")
+def history(member_id):
+    db = get_db()
+    try:
+        member = get_member(db, member_id)
+    except LibraryError:
+        abort(404)
+    return render_template(
+        "members/history.html", member=member, loans=member_history(db, member_id)
+    )
