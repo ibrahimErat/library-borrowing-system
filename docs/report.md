@@ -227,6 +227,26 @@ The project uses GitHub Actions for Continuous Integration.
 
 The workflow automatically installs dependencies and runs automated tests.
 
+It has two jobs, which run on every pull request and on every push to `main`:
+
+| Job | What it checks |
+|---|---|
+| `test` | Runs all automated tests and keeps a test report for each run. |
+| `smoke` | Follows the README on a clean machine, starts the app and opens the main pages. |
+
+The merge rule and the procedure for a broken `main` are in `docs/team-agreement.md`, section 11. Branch protection on `main` requires one approval and a passing `test` job. The `smoke` job became a required check too when this CI change was merged, because GitHub can only require a job after it exists on `main`.
+
+#### Evidence: a failing CI run and its fix
+
+On 16 December 2026 we broke a business rule on purpose in [PR #49](https://github.com/ibrahimErat/library-borrowing-system/pull/49) to check that CI stops a faulty change.
+
+| Step | Change | Result |
+|---|---|---|
+| 1. Break | Loan period changed from 14 to 15 days, which violates BR03 ([8434ea4](https://github.com/ibrahimErat/library-borrowing-system/commit/8434ea47ed364eab13086d81d265b3865cc18fae)) | [CI failed](https://github.com/ibrahimErat/library-borrowing-system/actions/runs/49774026378): 2 of 148 tests failed and GitHub blocked the merge |
+| 2. Fix | Loan period restored to 14 days ([939323e](https://github.com/ibrahimErat/library-borrowing-system/commit/939323e7257216193f389f12fea48687f00a6352)) | [CI passed](https://github.com/ibrahimErat/library-borrowing-system/actions/runs/49774134909): all 148 tests passed |
+
+The failing tests were `test_due_date_is_14_days_after_borrowing` and `test_days_overdue_counts_days_after_the_due_date`. The `smoke` job stayed green, because the app still started. This shows why we need both: the smoke test finds an app that does not run, and the rule tests find an app that runs but gives wrong results.
+
 Additional testing results and implementation evidence will be added during future sprints.
 
 ## G. Evaluation
