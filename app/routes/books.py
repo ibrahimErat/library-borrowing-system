@@ -6,6 +6,7 @@ from app.catalog import add_book, delete_book, get_book, list_books, search_book
 from app.errors import LibraryError
 from app.lending import borrow_book
 from app.members import get_member, list_members
+from app.catalog import check_can_delete
 
 bp = Blueprint("books", __name__)
 
@@ -79,6 +80,25 @@ def edit_book(book_id):
 
     flash("Book updated.", "success")
     return redirect(url_for("books.books_list"))
+
+
+@bp.get("/books/<int:book_id>/delete")
+def confirm_delete(book_id):
+    """Ask the librarian to confirm before a book is deleted (#53).
+
+    A book on loan cannot be deleted, so we say so at once instead of asking.
+    """
+    db = get_db()
+    try:
+        book = get_book(db, book_id)
+    except LibraryError:
+        abort(404)
+    try:
+        check_can_delete(db, book_id, book["title"])
+    except LibraryError as error:
+        flash(str(error), "error")
+        return redirect("/books")
+    return render_template("books/delete.html", book=book)
 
 
 @bp.post("/books/<int:book_id>/delete")
