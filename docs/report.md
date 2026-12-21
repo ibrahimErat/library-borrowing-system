@@ -295,8 +295,9 @@ Role: Product Owner in Sprint 1.
 | 2 | US-05 Register a member (`register_member`, `get_member`, `/members`, `/members/new`, tests) | [#19](https://github.com/ibrahimErat/library-borrowing-system/issues/19) | [#37](https://github.com/ibrahimErat/library-borrowing-system/pull/37) |
 | 3 | US-09 See overdue loans (`lending.overdue_loans`, `/loans/overdue`, tests) | [#23](https://github.com/ibrahimErat/library-borrowing-system/issues/23) | [#44](https://github.com/ibrahimErat/library-borrowing-system/pull/44) |
 | 3 | Exploratory testing: large numbers crash the app (bug) | [#55](https://github.com/ibrahimErat/library-borrowing-system/issues/55) | — |
+| 3 | Bug fix: Delete asks for confirmation first (`GET /books/<id>/delete` page, `catalog.check_can_delete`, tests) | [#53](https://github.com/ibrahimErat/library-borrowing-system/issues/53) | [#57](https://github.com/ibrahimErat/library-borrowing-system/pull/57) |
 
-Reviews written: [#38](https://github.com/ibrahimErat/library-borrowing-system/pull/38) (copy availability), [#45](https://github.com/ibrahimErat/library-borrowing-system/pull/45) (borrowing history).
+Reviews written: [#38](https://github.com/ibrahimErat/library-borrowing-system/pull/38) (copy availability), [#45](https://github.com/ibrahimErat/library-borrowing-system/pull/45) (borrowing history), [#58](https://github.com/ibrahimErat/library-borrowing-system/pull/58) (US-10 Product Owner decision), [#59](https://github.com/ibrahimErat/library-borrowing-system/pull/59) (return to the history page).
 
 ## I. References and Reproduction
 
