@@ -20,6 +20,7 @@ Semester project for **Software Development Methodologies 2026/2027** (Scrum + X
 - Living project report: [docs/report.md](docs/report.md)
 - Team agreement and Definition of Done: [docs/team-agreement.md](docs/team-agreement.md)
 - Sprint records: [docs/sprints/](docs/sprints/)
+- Demo script and release check: [docs/demo-script.md](docs/demo-script.md)
 
 ## Tech stack
 
@@ -34,7 +35,7 @@ python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 flask --app app init-db          # create empty tables (deletes existing data)
-flask --app app seed             # add 10 sample books and 3 sample members
+flask --app app seed             # add 10 sample books and 3 sample members (--demo adds one overdue loan)
 flask --app app run
 ```
 
