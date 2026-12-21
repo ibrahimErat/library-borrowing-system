@@ -2,7 +2,7 @@ from datetime import date
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from app.db import get_db
-from app.catalog import add_book, delete_book, get_book, list_books, update_book
+from app.catalog import add_book, delete_book, get_book, list_books, search_books, update_book
 from app.errors import LibraryError
 from app.lending import borrow_book
 from app.members import get_member, list_members
@@ -36,9 +36,10 @@ def _read_book_form():
 @bp.get("/books")
 def books_list():
     db = get_db()
-    books = list_books(db)
+    query = request.args.get("q", "").strip()
+    books = search_books(db, query) if query else list_books(db)
     return render_template(
-        "books/list.html", books=books, members=list_members(db)
+        "books/list.html", books=books, members=list_members(db), query=query
     )
 
 

@@ -6,6 +6,15 @@
 
 <p><a class="button" href="{{ url_for('books.new_book') }}">Add a book</a></p>
 
+<form method="get" action="{{ url_for('books.books_list') }}">
+    <label for="book-search">Search by title or author</label>
+    <input type="search" id="book-search" name="q" value="{{ query }}">
+    <button type="submit">Search</button>
+    {% if query %}
+    <a href="{{ url_for('books.books_list') }}">Clear search</a>
+    {% endif %}
+</form>
+
 {% if books %}
 <table>
     <tr>
@@ -37,6 +46,8 @@
     </tr>
     {% endfor %}
 </table>
+{% elif query %}
+<p>No books found</p>
 {% else %}
 <p>No books yet</p>
 {% endif %}
