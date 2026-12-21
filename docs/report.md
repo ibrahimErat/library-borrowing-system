@@ -217,6 +217,10 @@ Book management is handled separately from borrowing operations to keep the syst
 
 ### Testing Strategy
 
+
+For the detailed testing plan, risks, test coverage, and exploratory testing, see [Sprint 3 Test Strategy](test-strategy.md).
+
+
 The project uses pytest for automated testing to verify business rules, database operations, and website functionality.
 
 **Testing methods:**
@@ -233,7 +237,6 @@ The project uses pytest for automated testing to verify business rules, database
 PR #46 successfully passed all 131 automated tests in 1.16 seconds, including the book search performance test.
 
 Any bugs discovered during exploratory testing will be recorded as GitHub issues. Final testing results will be added after release candidate validation.
-
 
 
 ### CI/CD
