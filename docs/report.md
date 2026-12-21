@@ -284,6 +284,20 @@ Each member's contributions will be updated with GitHub issue, pull request, and
 
 Reviews written: [#26](https://github.com/ibrahimErat/library-borrowing-system/pull/26) (README usernames and board links).
 
+### Abubakr Gafarov: contributions and reviews
+
+Role: Product Owner in Sprint 1.
+
+| Sprint | Work | Issue | Pull request |
+|---|---|---|---|
+| 0 | Product backlog with user stories and quality scenarios | [#3](https://github.com/ibrahimErat/library-borrowing-system/issues/3) | [#12](https://github.com/ibrahimErat/library-borrowing-system/pull/12) |
+| 1 | US-04 Delete a book (`catalog.delete_book`, `POST /books/<id>/delete`, tests) | [#18](https://github.com/ibrahimErat/library-borrowing-system/issues/18) | [#35](https://github.com/ibrahimErat/library-borrowing-system/pull/35) |
+| 2 | US-05 Register a member (`register_member`, `get_member`, `/members`, `/members/new`, tests) | [#19](https://github.com/ibrahimErat/library-borrowing-system/issues/19) | [#37](https://github.com/ibrahimErat/library-borrowing-system/pull/37) |
+| 3 | US-09 See overdue loans (`lending.overdue_loans`, `/loans/overdue`, tests) | [#23](https://github.com/ibrahimErat/library-borrowing-system/issues/23) | [#44](https://github.com/ibrahimErat/library-borrowing-system/pull/44) |
+| 3 | Exploratory testing: large numbers crash the app (bug) | [#55](https://github.com/ibrahimErat/library-borrowing-system/issues/55) | — |
+
+Reviews written: [#38](https://github.com/ibrahimErat/library-borrowing-system/pull/38) (copy availability), [#45](https://github.com/ibrahimErat/library-borrowing-system/pull/45) (borrowing history).
+
 ## I. References and Reproduction
 
 ### Project Resources
