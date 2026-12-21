@@ -220,24 +220,11 @@ Book management is handled separately from borrowing operations to keep the syst
 
 For the detailed testing plan, risks, test coverage, and exploratory testing, see [Sprint 3 Test Strategy](test-strategy.md).
 
+We use pytest to test business rules and website functionality.
 
-The project uses pytest for automated testing to verify business rules, database operations, and website functionality.
+GitHub Actions runs automated tests on pushes and pull requests.
 
-**Testing methods:**
-
-- Unit testing: verifies individual functions and business rules.
-- Integration testing: checks database operations and Flask routes.
-- Regression testing: ensures existing features continue to work after changes.
-- Performance testing: checks that searching 1,000 books takes less than one second.
-- Exploratory testing: manually checks the application to identify unexpected problems.
-- Continuous Integration: GitHub Actions automatically runs tests on pull requests.
-
-**Testing results:**
-
-PR #46 successfully passed all 131 automated tests in 1.16 seconds, including the book search performance test.
-
-Any bugs discovered during exploratory testing will be recorded as GitHub issues. Final testing results will be added after release candidate validation.
-
+Final testing results will be added after release candidate validation.
 
 ### CI/CD
 
