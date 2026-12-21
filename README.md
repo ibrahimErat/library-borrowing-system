@@ -63,7 +63,7 @@ def test_add_book_sets_available_copies(db):
 pytest -v
 ```
 
-The same tests run automatically on every pull request and on every push to `main` (see [.github/workflows/ci.yml](.github/workflows/ci.yml)).
+The same tests run automatically on every pull request and on every push to `main` (see [.github/workflows/ci.yml](.github/workflows/ci.yml)). CI also starts the app on a clean machine with the steps above, and keeps a test report for each run.
 
 ## How we work
 
