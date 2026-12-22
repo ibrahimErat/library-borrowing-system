@@ -58,7 +58,9 @@ These issues were reported by Ibrahim. Additional problems discovered during exp
 
 GitHub Actions runs automated tests to detect problems.
 
-The latest confirmed count reported for `main` was 148 tests before later merges. The final count and a link to the latest successful CI run on `main` will be added after verification.
+The team previously reported 148 passing tests on main. More changes have been merged since then.
+
+The latest test count and successful CI run on main still need to be verified before final validation.
 
 ## 6. Open Risks
 
