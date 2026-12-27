@@ -115,17 +115,20 @@ def delete(book_id):
 @bp.post("/books/<int:book_id>/borrow")
 def borrow(book_id):
     db = get_db()
+    # Go back to the same search if the book was borrowed from one (#52).
+    query = request.form.get("q", "").strip()
+    back_to_list = url_for("books.books_list", q=query or None)
     try:
         member_id = int(request.form.get("member_id", ""))
     except ValueError:
         flash("Choose a member who borrows the book.", "error")
-        return redirect("/books")
+        return redirect(back_to_list)
 
     try:
         loan_id = borrow_book(db, member_id, book_id, date.today())
     except LibraryError as error:
         flash(str(error), "error")
-        return redirect("/books")
+        return redirect(back_to_list)
 
     loan = db.execute("SELECT due_date FROM loan WHERE id = ?", (loan_id,)).fetchone()
     member = get_member(db, member_id)
@@ -134,4 +137,4 @@ def borrow(book_id):
         f"{member['name']} borrowed '{book['title']}'. Due date: {loan['due_date']}.",
         "success",
     )
-    return redirect("/books")
+    return redirect(back_to_list)

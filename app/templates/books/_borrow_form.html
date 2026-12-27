@@ -1,6 +1,10 @@
-{# Borrow form for one book (US-06). Needs the variables "book" and "members". #}
+{# Borrow form for one book (US-06). Needs the variables "book" and "members".
+   "query" is the current search text, sent along so the search is kept (#52). #}
 {% if book['available_copies'] > 0 and members %}
 <form method="post" action="/books/{{ book['id'] }}/borrow" style="display: inline">
+  {% if query %}
+  <input type="hidden" name="q" value="{{ query }}">
+  {% endif %}
   <select name="member_id" required aria-label="Member">
     <option value="">Choose member</option>
     {% for member in members %}
