@@ -1,4 +1,5 @@
 from .errors import LibraryError
+from .limits import MAX_COPIES
 
 
 def list_books(db):
@@ -43,6 +44,8 @@ def update_book(db, book_id, title, author, total_copies):
         raise LibraryError("Title and author are required.")
     if type(total_copies) is not int or total_copies < 1:
         raise LibraryError("Total copies must be a whole number of at least 1.")
+    if total_copies > MAX_COPIES:
+        raise LibraryError(f"Total copies must be at most {MAX_COPIES}.")
 
     with db:
         updated = db.execute(
@@ -64,6 +67,8 @@ def add_book(db, title, author, total_copies):
         raise LibraryError("Title and author are required.")
     if type(total_copies) is not int or total_copies < 1:
         raise LibraryError("Total copies must be a whole number of at least 1.")
+    if total_copies > MAX_COPIES:
+        raise LibraryError(f"Total copies must be at most {MAX_COPIES}.")
 
     with db:
         cursor = db.execute(
