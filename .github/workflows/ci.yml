@@ -5,13 +5,18 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  # All automated tests. Required by the merge rule (docs/team-agreement.md, section 11).
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -19,4 +24,38 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run tests
-        run: pytest -v
+        run: pytest -v --junitxml=test-report.xml
+
+      - name: Keep the test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: test-report.xml
+
+  # Follows the README on a clean machine and checks that the app really starts.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create the database and sample data
+        run: |
+          flask --app app init-db
+          flask --app app seed
+
+      - name: Start the app and open the main pages
+        run: |
+          flask --app app run &
+          curl --silent --show-error --fail --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:5000/health
+          curl --silent --show-error --fail http://127.0.0.1:5000/books | grep "The Hobbit"
+          curl --silent --show-error --fail http://127.0.0.1:5000/members | grep "Jane Doe"
+          curl --silent --show-error --fail http://127.0.0.1:5000/loans/overdue | grep "Overdue loans"

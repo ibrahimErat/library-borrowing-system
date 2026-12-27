@@ -6,6 +6,7 @@ from app.catalog import add_book, delete_book, get_book, list_books, search_book
 from app.errors import LibraryError
 from app.lending import borrow_book
 from app.members import get_member, list_members
+from app.catalog import check_can_delete
 
 bp = Blueprint("books", __name__)
 
@@ -81,6 +82,25 @@ def edit_book(book_id):
     return redirect(url_for("books.books_list"))
 
 
+@bp.get("/books/<int:book_id>/delete")
+def confirm_delete(book_id):
+    """Ask the librarian to confirm before a book is deleted (#53).
+
+    A book on loan cannot be deleted, so we say so at once instead of asking.
+    """
+    db = get_db()
+    try:
+        book = get_book(db, book_id)
+    except LibraryError:
+        abort(404)
+    try:
+        check_can_delete(db, book_id, book["title"])
+    except LibraryError as error:
+        flash(str(error), "error")
+        return redirect("/books")
+    return render_template("books/delete.html", book=book)
+
+
 @bp.post("/books/<int:book_id>/delete")
 def delete(book_id):
     try:
@@ -95,17 +115,20 @@ def delete(book_id):
 @bp.post("/books/<int:book_id>/borrow")
 def borrow(book_id):
     db = get_db()
+    # Go back to the same search if the book was borrowed from one (#52).
+    query = request.form.get("q", "").strip()
+    back_to_list = url_for("books.books_list", q=query or None)
     try:
         member_id = int(request.form.get("member_id", ""))
     except ValueError:
         flash("Choose a member who borrows the book.", "error")
-        return redirect("/books")
+        return redirect(back_to_list)
 
     try:
         loan_id = borrow_book(db, member_id, book_id, date.today())
     except LibraryError as error:
         flash(str(error), "error")
-        return redirect("/books")
+        return redirect(back_to_list)
 
     loan = db.execute("SELECT due_date FROM loan WHERE id = ?", (loan_id,)).fetchone()
     member = get_member(db, member_id)
@@ -114,4 +137,4 @@ def borrow(book_id):
         f"{member['name']} borrowed '{book['title']}'. Due date: {loan['due_date']}.",
         "success",
     )
-    return redirect("/books")
+    return redirect(back_to_list)

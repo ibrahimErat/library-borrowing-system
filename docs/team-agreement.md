@@ -85,3 +85,40 @@ A backlog item is **Done** when:
 - No secrets or real personal data in the repository. Use fake sample data only.
 - Do not rewrite shared history (no force-push to `main`).
 - The repository is accessible to the instructor (the repository is public).
+
+## 11. Merge rule and broken `main`
+
+Added in Sprint 3 (TS-06, Lab 12).
+
+### Merge rule
+
+A pull request can be merged only when all of these are true:
+
+1. CI is green: the `test` job (all automated tests) and the `smoke` job (the app starts from the README steps).
+2. At least one other member approved it. The author never counts as the reviewer.
+3. There are no merge conflicts with `main`.
+
+What GitHub checks for us (branch protection on `main`):
+
+| Rule | Enforced by GitHub |
+|---|---|
+| `test` job passes | Yes, since 16 December 2026 |
+| `smoke` job passes | Yes, from the day this section is merged. GitHub can only require a job after it exists on `main`. |
+| One approval from another member | Yes |
+| No conflicts with `main` | Yes |
+| No force pushes and no deleting `main` | Yes |
+
+Everything else in this section (backup reviewer, writing down the reason for an exception) is a team rule that GitHub does not check.
+
+- **No review after 24 hours:** the Scrum Master names a backup reviewer (Sprint 2 retrospective action).
+- **Exception:** the repository owner can technically bypass the rule. This is only for an emergency, and the reason must be written in the pull request, as was done in [#43](https://github.com/ibrahimErat/library-borrowing-system/pull/43).
+
+### When `main` is broken
+
+`main` is broken when its CI run is red, or when the app does not start from the README steps.
+
+1. **Tell the team.** Whoever notices it writes in the group chat with a link to the failed run. Nobody merges anything else.
+2. **Find the cause.** Open the failed job and check which pull request was merged last. The person who merged it is responsible for the fix.
+3. **Fix or revert.** If the fix is not ready in about 30 minutes, use the **Revert** button on that pull request. The revert is also a pull request with green CI and a quick approval.
+4. **Confirm.** Check that the new CI run on `main` is green and write it in the chat. Merging is open again.
+5. **Learn.** Add a test that would have caught the problem, and mention it in the retrospective.

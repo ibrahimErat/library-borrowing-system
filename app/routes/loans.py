@@ -1,6 +1,6 @@
 from datetime import date
 
-from flask import Blueprint, flash, redirect, render_template
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from app.db import get_db
 from app.errors import LibraryError
 from app.lending import overdue_loans, return_book
@@ -22,4 +22,8 @@ def return_loan(loan_id):
         flash(str(exc), "error")
     else:
         flash("Book returned.", "success")
+
+    member_id = request.form.get("member_id", type=int)
+    if member_id is not None:
+        return redirect(url_for("members.history", member_id=member_id))
     return redirect("/books")

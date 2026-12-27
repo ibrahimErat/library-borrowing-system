@@ -4,12 +4,14 @@ Use get_db() inside a request or app context to get the connection.
 Rows behave like dicts: row["title"].
 """
 import sqlite3
+from datetime import date, timedelta
 
 import click
 from flask import current_app, g
 from flask.cli import with_appcontext
 
 from .errors import LibraryError
+from .lending import LOAN_PERIOD_DAYS, borrow_book
 
 # Fake sample data only (title, author, copies).
 SAMPLE_BOOKS = [
@@ -71,6 +73,18 @@ def seed_db(db):
     db.commit()
 
 
+def seed_demo_loan(db, today):
+    """Add one loan that is 5 days overdue, so the demo can show US-09."""
+    member_id = db.execute(
+        "SELECT id FROM member WHERE name = 'John Smith'"
+    ).fetchone()["id"]
+    book_id = db.execute(
+        "SELECT id FROM book WHERE title = 'Crime and Punishment'"
+    ).fetchone()["id"]
+    borrowed = today - timedelta(days=LOAN_PERIOD_DAYS + 5)
+    return borrow_book(db, member_id, book_id, borrowed)
+
+
 @click.command("init-db")
 @with_appcontext
 def init_db_command():
@@ -80,8 +94,9 @@ def init_db_command():
 
 
 @click.command("seed")
+@click.option("--demo", is_flag=True, help="Also add one overdue loan.")
 @with_appcontext
-def seed_command():
+def seed_command(demo):
     """Add sample books and members."""
     try:
         seed_db(get_db())
@@ -91,6 +106,9 @@ def seed_command():
     click.echo(
         f"Added {len(SAMPLE_BOOKS)} books and {len(SAMPLE_MEMBERS)} members."
     )
+    if demo:
+        seed_demo_loan(get_db(), date.today())
+        click.echo("Added one overdue loan for the demo.")
 
 
 def init_app(app):
