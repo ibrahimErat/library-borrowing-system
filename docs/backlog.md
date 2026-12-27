@@ -26,6 +26,22 @@ The live backlog is the GitHub board: https://github.com/users/ibrahimErat/proje
 | US-10 | See my borrowing history | Should | 3 | FR05 |
 | US-11 | Log in with a role | Could | stretch | — |
 
+### Status at the end of Sprint 3 (Product Owner, 20 December 2026)
+
+| ID | Story | Status |
+|---|---|---|
+| US-01 | Add a book | Done (PR #33) |
+| US-02 | List books with availability | Done (PR #30, #36) |
+| US-03 | Edit a book | Done (PR #30) |
+| US-04 | Delete a book | Done (PR #35) |
+| US-05 | Register a member | Done (PR #37) |
+| US-06 | Borrow a book | Done (PR #41) |
+| US-07 | Return a book | Done (PR #34) |
+| US-08 | Search books by title or author | Done (PR #46) |
+| US-09 | See overdue loans | Done |
+| US-10 | See my borrowing history | Done (PR #45) |
+| US-11 | Log in with a role | Not started (stretch goal) |
+
 ### Story split example
 
 The original requirement **FR06 "Manage books"** was too large for one issue. It was split into four independently demonstrable stories: **US-01 add**, **US-02 list**, **US-03 edit** and **US-04 delete**. Each can be built, tested and shown on its own.
