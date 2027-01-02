@@ -217,9 +217,14 @@ Book management is handled separately from borrowing operations to keep the syst
 
 ### Testing Strategy
 
-We will use automated unit tests to check business rules and route tests to check website functionality.
 
-GitHub Actions will automatically execute tests when code is pushed or a pull request is created.
+For the detailed testing plan, risks, test coverage, and exploratory testing, see [Sprint 3 Test Strategy](test-strategy.md).
+
+We use pytest to test business rules and website functionality.
+
+GitHub Actions runs automated tests on pushes and pull requests.
+
+Final testing results will be added after release candidate validation.
 
 ### CI/CD
 
