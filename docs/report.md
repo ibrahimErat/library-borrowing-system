@@ -121,6 +121,9 @@ Detailed user stories and acceptance criteria are documented in `docs/backlog.md
 | 17 November 2026 | Login moved to a stretch goal. | Reduce development risk and focus on the main features. |
 | 7 November 2026 | Book management divided into smaller user stories. | Make development and testing easier. |
 | 7 November 2026 | Students handle borrowing and returning. | Give each user role clear responsibilities. |
+| 15 December 2026 | US-10 (borrowing history): a Return button on active loans was added to the acceptance criteria. | The work plan asked for it and it was built in PR #45, so the backlog now matches the product. |
+| 15 December 2026 | Product Owner decision: deleting a book also deletes its returned loans, so the history of a deleted book is not kept. | Raised in the review of PR #35. Keeping the history would change the delete code and the database close to the feature freeze (22 December). Accepted as a known limitation. |
+| 27 December 2026 | US-11 (log in with a role) was not built. | It was a stretch goal and there was no capacity before the release. |
 
 ## D. Domain and Design
 
