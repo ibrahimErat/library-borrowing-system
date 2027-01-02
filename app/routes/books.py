@@ -4,6 +4,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 from app.db import get_db
 from app.catalog import add_book, delete_book, get_book, list_books, search_books, update_book
 from app.errors import LibraryError
+from app.limits import MAX_ID, fits_in_sqlite
 from app.lending import borrow_book
 from app.members import get_member, list_members
 from app.catalog import check_can_delete
@@ -60,7 +61,7 @@ def new_book():
     return redirect("/books")
 
 
-@bp.route("/books/<int:book_id>/edit", methods=["GET", "POST"])
+@bp.route(f"/books/<int(max={MAX_ID}):book_id>/edit", methods=["GET", "POST"])
 def edit_book(book_id):
     db = get_db()
     try:
@@ -82,7 +83,7 @@ def edit_book(book_id):
     return redirect(url_for("books.books_list"))
 
 
-@bp.get("/books/<int:book_id>/delete")
+@bp.get(f"/books/<int(max={MAX_ID}):book_id>/delete")
 def confirm_delete(book_id):
     """Ask the librarian to confirm before a book is deleted (#53).
 
@@ -101,7 +102,7 @@ def confirm_delete(book_id):
     return render_template("books/delete.html", book=book)
 
 
-@bp.post("/books/<int:book_id>/delete")
+@bp.post(f"/books/<int(max={MAX_ID}):book_id>/delete")
 def delete(book_id):
     try:
         title = delete_book(get_db(), book_id)
@@ -112,7 +113,7 @@ def delete(book_id):
     return redirect("/books")
 
 
-@bp.post("/books/<int:book_id>/borrow")
+@bp.post(f"/books/<int(max={MAX_ID}):book_id>/borrow")
 def borrow(book_id):
     db = get_db()
     # Go back to the same search if the book was borrowed from one (#52).
@@ -121,6 +122,9 @@ def borrow(book_id):
     try:
         member_id = int(request.form.get("member_id", ""))
     except ValueError:
+        flash("Choose a member who borrows the book.", "error")
+        return redirect(back_to_list)
+    if not fits_in_sqlite(member_id):
         flash("Choose a member who borrows the book.", "error")
         return redirect(back_to_list)
 
